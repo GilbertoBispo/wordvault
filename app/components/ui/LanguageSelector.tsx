@@ -18,7 +18,7 @@ export default function LanguageSelector() {
     };
 
     return(
-        <div className="flex flex-col justify-center items-center gap-2">
+        <div className="flex flex-col justify-center items-center gap-5">
             <div className="flex gap-2">
                 {/* source language */}
                 <form onSubmit={(e)=> {e.preventDefault()}} className="p-5 bg-(--background) border border-(--border-subtle) rounded-2xl shadow-2xl">
