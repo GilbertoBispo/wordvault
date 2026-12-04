@@ -37,11 +37,11 @@ export default function Header() {
             </a>
 
             {/* Links div mobile */}
-            <nav className="hidden">
-                <ul>
+            <nav className={`absolute bg-(--surface)/30 backdrop-blur-xl border border-(--border-subtle) shadow-2xl w-full p-5 top-0 left-0 -translate-y-full transition-all ease-in-out duration-300 ${clicked ? 'inline-block translate-y-0 transition-all ease-in-out duration-300' : '-translate-y-full transition-all ease-in-out duration-300'}`}>
+                <ul className='w-full flex flex-col items-center justify-center gap-5'>
                     {links.map((link, index) => {
                         return (
-                            <li key={index}>{link.linkText}</li>
+                            <li className='w-fit text-2xl p-5 font-bold' key={index}>{link.linkText}</li>
                         );
                     })}
                 </ul>
