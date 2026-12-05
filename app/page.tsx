@@ -1,5 +1,6 @@
 import Header from "./components/Header";
 import Main from "./components/Main";
+import Buttons from "./components/Buttons";
 
 export default function Home() {
   return (
@@ -7,6 +8,7 @@ export default function Home() {
       <Header></Header>
       <main>
         <Main></Main>
+        <Buttons></Buttons>
       </main>
     </div>
   );
