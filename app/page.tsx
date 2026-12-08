@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <div>
       <Header></Header>
-      <main>
+      <main className="lg:flex lg:flex-col lg:justify-center lg:items-center">
         <Main></Main>
         <Buttons></Buttons>
       </main>
