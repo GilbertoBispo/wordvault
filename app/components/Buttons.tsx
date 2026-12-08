@@ -3,7 +3,7 @@ import { Copy, X } from "lucide-react";
 
 export default function Buttons(){
     return(
-        <div className="bg-(--surface) m-2 rounded-2xl border border-(--border-subtle) p-5 flex items-center justify-center">
+        <div className="bg-(--surface) m-2 rounded-2xl border border-(--border-subtle) p-5 flex items-center justify-center lg:w-170">
             <div className="flex justify-between w-full md:w-150">
                 <div className="flex gap-5">
                 
