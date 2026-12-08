@@ -28,7 +28,7 @@ export default function Header() {
     ];
 
     return(
-        <header className="bg-(--surface) rounded-2xl border border-(--border-subtle) m-2 p-5 flex justify-between items-center">
+        <header className="bg-(--surface) rounded-2xl border border-(--border-subtle) m-2 p-5 flex justify-between items-center xl:w-312.5 xl:mx-auto">
             <a href="/">
                 <div className="flex items-center w-fit gap-2">
                     <img src="/logo.png" alt="WordVault logo" className="w-15" />
