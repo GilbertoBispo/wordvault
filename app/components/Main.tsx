@@ -1,5 +1,6 @@
 'use client';
 
+import Buttons from "./Buttons";
 import LanguageSelector from "./ui/LanguageSelector";
 import LanguageContainers from "./ui/LanguageContainers";
 
@@ -26,11 +27,21 @@ export default function Main() {
 
     // function to manipulate the switch event
     function handleSwitch() {
-        
         // switches the languages
         setSourceLanguage(targetLanguage);
         setTargetLanguage(sourceLanguage);
+    };
 
+    // ----- Buttons.tsx -----
+
+    function handleClickTranslate() {
+        const data = {
+            text: sourceText,
+            sourceLg: sourceLanguage,
+            targetLg: targetLanguage
+        };
+
+        console.log(data)
     };
 
     return(
@@ -42,10 +53,15 @@ export default function Main() {
                 onSetTargetLanguageChange={setTargetLanguage}
                 onSwitch={handleSwitch}
             ></LanguageSelector>
+            
             <LanguageContainers
                 onHandleChange={handleChange}
                 sourceText={sourceText}
             ></LanguageContainers>
+
+            <Buttons
+                onHandleClickTranslateChange={handleClickTranslate}
+            ></Buttons>
         </section>
     );
 };
