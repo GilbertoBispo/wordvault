@@ -21,10 +21,11 @@ export default function LanguageSelector({ onSetSourceLanguageChange, onSetTarge
                     <select onChange={(e) => {onSetSourceLanguageChange(e.target.value)}} name="" id="" value={sourceLanguage}>
                         <optgroup label="">
                             <option disabled value="select">Source language</option>
-                            <option value="english">English</option>
-                            <option value="portuguese">Portuguese</option>
-                            <option value="german">German</option>
-                            <option value="spanish">Spanish</option>
+                            <option value="en">English</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="deu">German</option>
+                            <option value="spa">Spanish</option>
+                            <option value="id">Indonesian</option>
                         </optgroup>
                     </select>
                 </form>
@@ -33,10 +34,11 @@ export default function LanguageSelector({ onSetSourceLanguageChange, onSetTarge
                     <select onChange={(e) => {onSetTargetLanguageChange(e.target.value)}} name="" id="" value={targetLanguage}>
                         <optgroup label="">
                             <option disabled value="select">Target language</option>
-                            <option value="english">English</option>
-                            <option value="portuguese">Portuguese</option>
-                            <option value="german">German</option>
-                            <option value="spanish">Spanish</option>
+                            <option value="en">English</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="deu">German</option>
+                            <option value="spa">Spanish</option>
+                            <option value="id">Indonesian</option>
                         </optgroup>
                     </select>
                 </form>
