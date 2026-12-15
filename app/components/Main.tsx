@@ -25,6 +25,8 @@ export default function Main() {
     const [sourceLanguage, setSourceLanguage] = useState<string>("select");
     const [targetLanguage, setTargetLanguage] = useState<string>("select");
 
+    const [translatedText, setTranslatedText] = useState<string | undefined>();
+
     // function to manipulate the switch event
     function handleSwitch() {
         // switches the languages
@@ -34,14 +36,22 @@ export default function Main() {
 
     // ----- Buttons.tsx -----
 
-    function handleClickTranslate() {
+    async function handleClickTranslate() {
         const data = {
             text: sourceText,
-            sourceLg: sourceLanguage,
             targetLg: targetLanguage
         };
 
-        console.log(data)
+        const res = await fetch("/api/translate", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(data)
+        });
+
+        const results = await res.json();
+        const translation = results.translation;
+        
+        setTranslatedText(translation);
     };
 
     return(
@@ -57,6 +67,7 @@ export default function Main() {
             <LanguageContainers
                 onHandleChange={handleChange}
                 sourceText={sourceText}
+                translatedText={translatedText}
             ></LanguageContainers>
 
             <Buttons
