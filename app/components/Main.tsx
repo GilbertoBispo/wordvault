@@ -16,7 +16,6 @@ export default function Main() {
     // handles the chane event and assigns the value of the <textarea> to the setter function SetSourceLg
     function handleChange(e: React.ChangeEvent<HTMLTextAreaElement>) {
         setSourceText(e.target.value);
-        console.log(e.target.value);
     };
 
     // ----- LanguageSelector.tsx -----
@@ -25,6 +24,7 @@ export default function Main() {
     const [sourceLanguage, setSourceLanguage] = useState<string>("select");
     const [targetLanguage, setTargetLanguage] = useState<string>("select");
 
+    // states for the translated text after the fetch on the backend
     const [translatedText, setTranslatedText] = useState<string | undefined>();
 
     // function to manipulate the switch event
@@ -37,8 +37,18 @@ export default function Main() {
     // ----- Buttons.tsx -----
 
     async function handleClickTranslate() {
+
+        // trim() method to erase any blank spaces in the string
+        const text = sourceText.trim();
+
+        // verifies if the string is empty
+        if(!text) {
+            return console.log("Empty String");
+        };
+
+        // gathers all the data into an object
         const data = {
-            text: sourceText,
+            text: text,
             targetLg: targetLanguage
         };
 
@@ -48,6 +58,7 @@ export default function Main() {
             body: JSON.stringify(data)
         });
 
+        // parses the results into JSON and saves the attribute "translation" value (which has the translated string) in another constant
         const results = await res.json();
         const translation = results.translation;
         
@@ -72,6 +83,7 @@ export default function Main() {
 
             <Buttons
                 onHandleClickTranslateChange={handleClickTranslate}
+                disabled={!sourceText.trim()}
             ></Buttons>
         </section>
     );

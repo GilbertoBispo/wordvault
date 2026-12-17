@@ -23,8 +23,8 @@ export default function LanguageSelector({ onSetSourceLanguageChange, onSetTarge
                             <option disabled value="select">Source language</option>
                             <option value="en">English</option>
                             <option value="pt">Portuguese</option>
-                            <option value="deu">German</option>
-                            <option value="spa">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="es">Spanish</option>
                             <option value="id">Indonesian</option>
                         </optgroup>
                     </select>
@@ -36,8 +36,8 @@ export default function LanguageSelector({ onSetSourceLanguageChange, onSetTarge
                             <option disabled value="select">Target language</option>
                             <option value="en">English</option>
                             <option value="pt">Portuguese</option>
-                            <option value="deu">German</option>
-                            <option value="spa">Spanish</option>
+                            <option value="de">German</option>
+                            <option value="es">Spanish</option>
                             <option value="id">Indonesian</option>
                         </optgroup>
                     </select>
