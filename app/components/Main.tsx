@@ -65,6 +65,11 @@ export default function Main() {
         setTranslatedText(translation);
     };
 
+    function eraseText() {
+        setSourceText("");
+        setTranslatedText("");
+    };
+
     return(
         <section className="bg-(--surface) p-5 m-2 rounded-2xl border border-(--border-subtle) md:flex md:flex-col md:items-center lg:w-170">
             <LanguageSelector
@@ -84,6 +89,7 @@ export default function Main() {
             <Buttons
                 onHandleClickTranslateChange={handleClickTranslate}
                 disabled={!sourceText.trim()}
+                eraseText={eraseText}
             ></Buttons>
         </section>
     );
