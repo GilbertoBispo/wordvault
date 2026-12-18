@@ -70,6 +70,17 @@ export default function Main() {
         setTranslatedText("");
     };
 
+    async function copyTranslation() {
+        if(!translatedText) return;
+        
+        try {
+            await navigator.clipboard.writeText(translatedText);
+            console.log("copiado!");
+        } catch(e) {
+            console.log("Falha ao copiar: ", e);
+        };  
+    };
+
     return(
         <section className="bg-(--surface) p-5 m-2 rounded-2xl border border-(--border-subtle) md:flex md:flex-col md:items-center lg:w-170">
             <LanguageSelector
@@ -90,6 +101,7 @@ export default function Main() {
                 onHandleClickTranslateChange={handleClickTranslate}
                 disabled={!sourceText.trim()}
                 eraseText={eraseText}
+                copyTranslation={copyTranslation}
             ></Buttons>
         </section>
     );

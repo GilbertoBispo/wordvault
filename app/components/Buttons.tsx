@@ -4,16 +4,19 @@ import { Copy, X } from "lucide-react";
 interface TypeButtonsProps {
     onHandleClickTranslateChange: () => void,
     disabled: boolean,
-    eraseText: () => void
+    eraseText: () => void,
+    copyTranslation: () => void
 };
 
-export default function Buttons({ onHandleClickTranslateChange, eraseText, disabled }: TypeButtonsProps){
+export default function Buttons({ onHandleClickTranslateChange, eraseText, copyTranslation, disabled }: TypeButtonsProps){
     return(
         <div className="bg-(--surface) px-5 flex items-center justify-center lg:w-170">
             <div className="flex justify-between w-full md:w-150">
                 <div className="flex gap-5">
                 
-                    <ActionButtons>
+                    <ActionButtons
+                        onClick={copyTranslation}
+                    >
                         <Copy></Copy>
                     </ActionButtons>
                 
