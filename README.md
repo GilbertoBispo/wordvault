@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## WordVault
 
-## Getting Started
+A Next.js application for translation and language learning.
 
-First, run the development server:
+## Implemented Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Responsive interface
+- Functional integration with a translation API (Azure Translator)
+- Interactive text input, target-language selection, and action controls
+
+## Engineering Decisions
+
+### Translation API
+
+After building the basic interface, I moved on to the API integration; to handle this, I created a `route.ts` file to manage interactions with the external API.
+
+In this file, I imported the necessary environment variables, retrieved the data from the frontend, and defined the API URL:
+
+```ts
+    export async function POST(req: Request) {
+
+        const { text, targetLg } = await req.json();
+        // API url
+        const url = `https://api.cognitive.microsofttranslator.com/translate?api-version=3.0&to=${targetLg}`;
+        // environment variables
+        const apiKey = process.env.API_KEY;
+        const apiLocation = process.env.API_LOCATION;
+    // ...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next, I constructed the request using `fetch` with the `POST` method, including the headers specified in the API documentation, as well as the required data in the request body.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Finally, I parsed the response into JSON, extracted only the translated text, and returned it as a JSON response using `NextResponse`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In the `Main.tsx` file, I consulted the documentation to understand the required data format for the API; I then organized the user-submitted data into an object and passed that object as an argument to the `fetch` call.
 
-## Learn More
+```ts
+    // gathers all the data into an object
+    const data = {
+        text: text,
+        targetLg: targetLanguage
+    };
 
-To learn more about Next.js, take a look at the following resources:
+    const res = await fetch("/api/translate", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(data)
+    });
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Known Limitations & Next Steps
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Return a proper NextResponse error status inside the catch block of route.ts instead of only logging.
+- Loading/error states in the UI.
+- Add persistence (saved vocabulary/history).
