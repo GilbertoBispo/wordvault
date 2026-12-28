@@ -31,8 +31,12 @@ export async function POST(req: Request) {
 
     } catch(error) {
 
-        console.log(error);
-    
+        console.log("Translation API error: ", error);
+        return NextResponse.json(
+            {error: "Failed to translate text"},
+            {status: 500}
+        );
+        
     };
 
 };
