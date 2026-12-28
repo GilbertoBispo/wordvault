@@ -7,10 +7,11 @@ interface TypeButtonsProps {
     onHandleClickTranslateChange: () => void,
     disabled: boolean,
     eraseText: () => void,
-    copyTranslation: () => void
+    copyTranslation: () => void,
+    loading: boolean | undefined
 };
 
-export default function Buttons({ onHandleClickTranslateChange, eraseText, copyTranslation, disabled }: TypeButtonsProps){
+export default function Buttons({ onHandleClickTranslateChange, eraseText, copyTranslation, disabled, loading }: TypeButtonsProps){
 
     const [ isClicked, setIsClicked ] = useState<boolean>();
 
@@ -46,14 +47,16 @@ export default function Buttons({ onHandleClickTranslateChange, eraseText, copyT
                 
                     <ActionButtons
                         onClick={eraseText}
+                        disabled={disabled}
+                        loading={loading}
                     >
                         <X></X>
                     </ActionButtons>
                 
                 </div>
 
-                <button disabled={disabled} onClick={() => {onHandleClickTranslateChange()}} className="p-5 bg-(--primary) rounded-full w-40 text-xl font-bold shadow-2xl hover:bg-(--primary-hover) disabled:bg-(--muted-foreground) disabled:transition-all disabled:delay-200 disabled:ease-in-out active:bg-(--primary-active)">
-                    Translate
+                <button disabled={disabled || loading} onClick={() => {onHandleClickTranslateChange()}} className={`${loading ? 'p-5 bg-(--muted-foreground) rounded-full w-40 text-xl font-bold shadow-2xl hover:bg-(--primary-hover) disabled:bg-(--muted-foreground) disabled:transition-all disabled:delay-200 disabled:ease-in-out active:bg-(--primary-active)' : 'p-5 bg-(--primary) rounded-full w-40 text-xl font-bold shadow-2xl hover:bg-(--primary-hover) disabled:bg-(--muted-foreground) disabled:transition-all disabled:delay-200 disabled:ease-in-out active:bg-(--primary-active)'}`}>
+                    {loading ? "Translating..." : "Translate"} 
                 </button>
             </div>
         </div>
